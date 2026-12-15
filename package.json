@@ -1,0 +1,19 @@
+{
+  "name": "jwt-carousel",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "setup": "node --env-file-if-exists=.env src/admin.ts setup",
+    "rotate": "node --env-file-if-exists=.env src/admin.ts rotate",
+    "retire": "node --env-file-if-exists=.env src/admin.ts retire",
+    "keys": "node --env-file-if-exists=.env src/admin.ts keys",
+    "serve": "node --env-file-if-exists=.env src/server.ts",
+    "build": "tsc --noEmit",
+    "test": "node --test test/*.test.ts",
+    "smoke": "ONECLAW_SMOKE=1 node --env-file-if-exists=.env --test test/smoke.test.ts"
+  },
+  "dependencies": { "@1claw/sdk": "^0.63.7", "jose": "^6.1.0" },
+  "devDependencies": { "@types/node": "^22.0.0", "typescript": "^5.6.0" }
+}
